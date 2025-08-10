@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Fragrance: The Art of Perfume as Visual Culture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Color Palette: Black, Gold, and Complementary Tones */
+        /* Primary Background: #100d0e (Dark Black/Near Black) */
+        /* Secondary Backgrounds (Section Cards): #1A1A1A (Very Dark Gray/Near Black - slightly lighter than body) */
+        /* Main Text: #F0E68C (Khaki/Light Gold - good readability) */
+        /* Main Titles/Primary Accents: #FFD700 (Gold) */
+        /* Accent 1 (for elements like CTA, timeline dots): #DAA520 (Goldenrod - a richer gold) */
+        /* Accent 2 (for sub-headings, KPIs): #B8860B (Dark Goldenrod - deeper gold) */
+        /* Accent 3 (for lists, subtle highlights): #C0C0C0 (Silver/Light Gray - for contrast if gold is too much) */
+        /* Complementary Colors: #4A0E2E (Deep Burgundy), #0A1F44 (Royal Blue) */
+
+        body {
+            font-family: 'Lora', serif; /* Elegant serif for body text */
+            background-color: #100d0e; /* Dark Black/Near Black */
+            color: #F0E68C; /* Light Gold text */
+            line-height: 1.8; /* Increased line height for readability */
+            letter-spacing: 0.02em; /* Slight letter spacing for elegance */
+            scroll-behavior: smooth; /* Smooth scrolling for internal links */
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif; /* Elegant serif for display titles */
+        }
+        .section-card {
+            background-color: #1A1A1A; /* Very Dark Gray/Near Black (slightly lighter than body) */
+            border: 1px solid rgba(255, 215, 0, 0.1); /* Subtle gold border */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4-px 6px -2px rgba(0, 0, 0, 0.2);
+            border-radius: 0.75rem; /* rounded-lg */
+            padding: 2.5rem; /* Increased padding for more breathing room */
+        }
+        @media (max-width: 768px) {
+            .section-card {
+                padding: 1.5rem;
+            }
+        }
+        .kpi-card {
+            background-color: rgba(255, 215, 0, 0.08); /* Subtle gold tint for KPI cards */
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 0.75rem; /* rounded-lg */
+            padding: 1.5rem; /* Consistent padding */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .text-primary-gold { color: #FFD700; } /* Gold */
+        .text-accent-gold-1 { color: #DAA520; } /* Goldenrod */
+        .text-accent-gold-2 { color: #B8860B; } /* Dark Goldenrod */
+        .text-light-gray { color: #C0C0C0; } /* Silver/Light Gray */
+        .bg-primary-gold { background-color: #FFD700; }
+        .bg-accent-gold-1 { background-color: #DAA520; }
+        .bg-royal-blue { background-color: #0A1F44; }
+        .bg-deep-burgundy { background-color: #4A0E2E; }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem; /* More space for the dot and line */
+            margin-bottom: 2.5rem; /* More space between items */
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem; /* Adjust vertical alignment of dot */
+            width: 12px; /* Slightly larger dot */
+            height: 12px;
+            background-color: #FFD700; /* Primary Gold */
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); /* Subtle glow */
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px; /* Align line with dot center */
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: rgba(255, 215, 0, 0.3); /* Subtle Gold Line */
+        }
+        .timeline-item:last-child::after {
+            height: 0.6rem; /* Ensure line ends neatly */
+        }
+
+        /* Sticky Navigation */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(16, 13, 14, 0.95); /* Slightly transparent black */
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        .nav-link {
+            padding: 0.75rem 1rem;
+            color: #F0E68C;
+            font-weight: 600;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 0.5rem;
+        }
+        .nav-link:hover {
+            color: #FFD700;
+            background-color: rgba(255, 215, 0, 0.05);
+        }
+
+        /* Custom list styling for elegance */
+        .elegant-list li {
+            position: relative;
+            padding-left: 1.5em;
+            margin-bottom: 0.75em;
+        }
+        .elegant-list li::before {
+            content: '•'; /* Custom bullet point */
+            color: #FFD700; /* Gold bullet */
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        /* Styling for quotes/call-out boxes */
+        .quote-box {
+            background-color: rgba(74, 14, 46, 0.2); /* Deep Burgundy subtle tint */
+            border-left: 4px solid #DAA520; /* Goldenrod left border */
+            padding: 1.5rem 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: #C0C0C0;
+            border-radius: 0.5rem;
+        }
+
+        /* Specific styling for the About section main paragraphs */
+        #about-project p {
+            font-size: 1.15rem; /* Slightly larger font for prominence */
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.1); /* Subtle gold text shadow */
+        }
+
+        /* Specific styling for the Artist Reflection paragraphs */
+        #reflection p {
+            font-size: 1.15rem; /* Slightly larger font for prominence */
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.1); /* Subtle gold text shadow */
+            margin-bottom: 1.5rem; /* Space between paragraphs */
+        }
+    </style>
+</head>
+<body class="selection:bg-primary-gold selection:text-black">
+
+    <nav class="sticky-nav w-full py-4 px-8 flex flex-col md:flex-row items-center justify-between">
+        <h1 class="font-display text-xl md:text-2xl font-bold text-primary-gold mb-3 md:mb-0">Beyond Fragrance</h1>
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+            <a href="#about-project" class="nav-link">About</a>
+            <a href="#historical-cultural-roots" class="nav-link">History</a>
+            <a href="#visual-artistic-influences" class="nav-link">Design</a>
+            <a href="#market-global-influence" class="nav-link">Global Impact</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#credits-sources" class="nav-link">Sources</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 md:p-8 space-y-16">
+
+        <header class="relative h-[80vh] flex items-center justify-center text-center overflow-hidden rounded-lg shadow-2xl">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('Images/arabic-perfumes.jpg');">
+                <div class="absolute inset-0 bg-black opacity-60"></div>
+            </div>
+            <div class="relative z-10 p-6 md:p-10 bg-black bg-opacity-50 rounded-lg max-w-4xl mx-auto">
+                <h1 class="font-display text-4xl md:text-6xl font-bold mb-4 text-primary-gold">Beyond Fragrance: The Art of Perfume as Visual Culture</h1>
+                <p class="text-lg md:text-xl text-light-gray mb-8">Exploring the Visual Culture of Arabic Perfume Packaging</p>
+                <a href="#about-project" class="inline-block bg-accent-gold-1 text-black font-bold py-3 px-8 rounded-full hover:bg-opacity-90 transition duration-300">Start the Journey</a>
+                <p class="text-light-gray mt-8 text-sm max-w-2xl mx-auto italic">
+                    <span class="opacity-80">While Middle Eastern perfumery is globally celebrated for signature ingredients like oud and amber, Arab perfumes are equally defined by their rich visual storytelling. Through design, packaging, calligraphy, and cultural symbolism, they embody centuries of artistic tradition. This visual language now shapes the future of luxury fragrance design worldwide.</span>
+                </p>
+            </div>
+        </header>
+
+        <section id="about-project" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">About This Project: Design as Cultural Narrative</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-light-gray mb-6">
+                        This work explores Arabic perfume packaging as a vibrant medium of storytelling—conveying narratives of culture, memory, and identity through its intricate design. In the Arab world, perfume transcends mere scent; its presentation is a sacred expression of tradition, personal history, and collective pride.
+                    </p>
+                    <p class="text-light-gray mt-6">
+                        Through a contemporary design lens, this project aims to reinterpret these historical vessels, honoring their deep-rooted heritage while creating a resonant connection with new generations. Ultimately, this thoughtful design approach transforms Arabic perfume packaging into a celebration of Arab identity, elegantly bridging past and present in a cohesive sensory and visual language.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center">
+                    <img src="Images/perfume.jpg" alt="Rose Amira perfume bottle by Guerlain, surrounded by red roses and a golden liquid background." class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <section id="historical-cultural-roots" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Historical & Cultural Foundations: Perfume as Ritual and Art</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                The deep historical and cultural significance of Arabic perfumery has profoundly shaped the artistry and visual presentation of its packaging.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Ancient Origins & Pioneering Design Techniques:</h3>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-lg text-primary-gold">Sacred Objects & Early Vessels</h4>
+                        <p class="text-light-gray">Perfumes in ancient Mesopotamia, Egypt, and Persia were sacred objects, crafted from precious materials like alabaster and glass, adorned with symbolic motifs to be seen and cherished—not merely smelled (Essencional.com; El-Sayed & Ibrahim, 2019).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-lg text-primary-gold">Islamic Golden Age (8th-14th c.) & Artistry</h4>
+                        <p class="text-light-gray">Figures such as Al-Kindi and Ibn Sina not only advanced perfumery science but also elevated the artistry of perfume vessels, influencing their form and ornamentation. (Essencional.com; McGill University)</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Cultural & Religious Influence on Visuals:</h3>
+                    <div class="flex items-start mb-4">
+                        <span class="text-3xl mr-4 text-primary-gold">🕌</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-primary-gold">Spirituality & Sensory Experience</h4>
+                            <p class="text-light-gray">Fragrance was intertwined with spirituality—ritualistic use of 'itr before prayers, bukhoor and oud at ceremonies, and scenting sacred spaces like the Kaʿba framed perfume as a divine sensory experience, reflected in its reverent packaging. (Thalal, 2020; King, Scent From the Garden of Paradise; ResearchGate: "Scents of Space")</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center mt-8">
+                       <img src="Images/discovering_the_rich_legacy_of_arabian_perfumes_the_allure_of_oud_and_beyond.jpg" alt="A collection of ornate Arabian perfume bottles and a traditional incense burner on a textured background." class="rounded-lg shadow-lg">
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="visual-artistic-influences" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Visual & Artistic Influences in Packaging Design</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                The distinctive visual language of Arabic perfume packaging is deeply rooted in Islamic art, calligraphy, and material symbolism, transforming bottles into cultural artifacts.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Islamic Aesthetics: Geometry, Ornamentation, and Spiritual Symbolism</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">Geometric Harmony & Arabesques:</strong> Islamic art, guided by aniconism, emphasizes geometric harmony, arabesques, and intricate patterns. These translate into perfume design through tessellations, Moorish latticework, and gold filigree. (Wysinfo.com; LACMA)
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Architectural Forms:</strong> Caps often resemble domes or iconic architectural forms, evoking the grandeur of mosques and royal palaces, integrating cultural landmarks into the design.
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Packaging as Art Objects:</strong> This rich visual heritage elevates packaging from functional to artistic, transforming bottles into coveted collector’s items that reflect generosity and opulence. (bmvfragrances.com; Gozonepack.com)
+                        </li>
+                    </ul>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                       <img src="Images/61a-Z9Tj3KL._AC_SL1024_.jpg" alt="Close-up of a perfume bottle or packaging featuring intricate gold tessellation and geometric patterns." class="rounded-lg shadow-md">
+                       <img src="Images/Screenshot 2025-08-01 230126.png" alt="Perfume packaging with complex Moorish latticework in gold, set against a dark background." class="rounded-lg shadow-md">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-2">Typography and Calligraphy: The Cultural Heartbeat</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">Authentic Arab Identity:</strong> Arabic calligraphy is the most revered visual art form in Arab and Islamic culture, serving as a vital link to identity, spirituality, and language diversity on packaging. (Communicate Online, 2014; WIT Press, MDPI)
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Beyond Decoration: Design as Communication:</strong> Calligraphy on perfume branding is not merely decorative; it is a powerful communication tool. It can express spiritual connection, cultural heritage, and even contemporary Arab aesthetics. (MDPI; IOSR Journal; ResearchGate)
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Traditional vs. Contemporary Application:</strong> Historic scripts (Kufic, Naskh) link brands to tradition, while contemporary designs use abstract or deconstructed typography to appeal to modern sensibilities. Successful branding balances respect for tradition with innovative expression. (Communicate Online; Dribbble)
+                        </li>
+                    </ul>
+                    <div class="space-y-6 mt-6 bg-[#1A1A1A] rounded-lg p-4 border border-accent-gold-1">
+                        <p class="font-bold text-lg text-white mb-2">Stylized Headers: Kufic, Naskh, Thuluth, Diwani</p>
+                        <p class="text-light-gray text-sm relative">
+                            <span class="font-display text-3xl text-primary-gold block mb-2">الكوفي (Kufic)</span> <span class="text-light-gray text-base">- Bold, angular, historical.</span><br>
+                            <span class="font-display text-3xl text-accent-gold-1 block mb-2">النسخ (Naskh)</span> <span class="text-light-gray text-base">- Clear, readable, common.</span><br>
+                            <span class="font-display text-3xl text-accent-gold-2 block mb-2">الثلث (Thuluth)</span> <span class="text-light-gray text-base">- Elegant, cursive, decorative.</span><br>
+                            <span class="font-display text-3xl text-accent-gold-1 block">الديواني (Diwani)</span> <span class="text-light-gray text-base">- Ornate, flowing, official.</span>
+                            <img src="Images/calli-8.jpg" alt="A collage of various Arabic calligraphy styles and applications, including examples on perfume packaging." class="absolute top-0 right-0 w-1/4 rounded-lg shadow-md">
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-card shadow-2xl p-6 md:p-8 mt-12">
+                <h3 class="font-bold text-xl mb-4 text-primary-gold">Material Symbolism & Luxury in Packaging:</h3>
+                <ul class="elegant-list text-light-gray">
+                    <li><strong class="text-lg text-white">Deep Amber Glass & Gold Finishes:</strong> Arab perfumes often use deep amber glass, gold finishes, and handcrafted metal overlays, symbolizing abundance, lineage, and generosity.</li>
+                    <li><strong class="text-lg text-white">Cultural Prestige:</strong> Packaging reflects the cultural prestige of gift-giving and hospitality, making perfume bottles cherished heirlooms. (bmvfragrances.com; Gozonepack.com)</li>
+                </ul>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                    <img src="Images/perfume orientica luxury.jpg" alt="A luxurious perfume bottle featuring deep amber glass, a gold cap, and intricate gold detailing." class="rounded-lg shadow-md w-full max-w-sm mx-auto block">
+<img src="Images/26fdf3c544c3999c985f96027732f7e1.jpg" alt="A detailed close-up of a perfume bottle with ornate gold metal overlay and traditional Arabic patterns." class="rounded-lg shadow-md w-full max-w-sm mx-auto block">
+                </div>
+            </div>
+        </section>
+
+        <section id="olfactory-profiles-appeal" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Distinctive Olfactory Profiles & Global Appeal: Visually Communicated</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                The unique scent profiles of Arabic perfumes are often visually communicated through packaging design, contributing to their global appeal and market differentiation.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Key Ingredients & Visual Representation:</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">Opulent Notes:</strong> Arabian perfumes are known for depth and longevity, featuring rich notes of oud ("liquid gold"), musk, amber, sandalwood, exotic flowers (Damascus rose), jasmine, and frankincense. Packaging often uses imagery, color palettes, and textures to evoke these luxurious ingredients. (Scribd: Shanti; bmvfragrances.com)
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-2">Oud's Global Dominance & Packaging:</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">High Value, High Design:</strong> Oud, a signature Arabic fragrance, has significantly expanded globally, becoming one of the most expensive raw materials ($6 billion market). Its high value necessitates and inspires luxury packaging designs that reflect its prestige. (AramcoWorld; Istituto Marangoni; Elevated Classics Magazine; Gozonepack.com; Freeyourself.com)
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Luxury Brand Adoption:</strong> Nearly every luxury and niche fragrance brand worldwide now has its own interpretation of oud, often accompanied by packaging that blends Western minimalism with subtle Arabesque motifs or calligraphy to appeal to diverse markets.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-card shadow-2xl p-6 md:p-8 mt-12">
+                <h3 class="font-bold text-xl mb-4 text-primary-gold">Scent Layering & Design Differentiation:</h3>
+                <ul class="elegant-list text-light-gray">
+                    <li><strong class="text-lg text-white">Scent Layering & Packaging:</strong> The "scent-obsessed" culture of the Middle East popularized techniques like scent layering. Packaging design can visually suggest this through modular components, complementary bottle shapes, or interconnected designs, a ritual now gaining interest in Western markets. (Gozonepack.com; Istituto Marangoni)</li>
+                    <li><strong class="text-lg text-white">Design for Authenticity:</strong> Arab perfume brands differentiate themselves through authenticity and a storytelling marketing strategy, engaging consumers with brand history and origin, often conveyed through bespoke packaging elements and unique visual narratives. (Gozonepack.com)</li>
+                </li>
+            </div>
+        </section>
+
+        <section id="market-global-influence" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Contemporary Cultural Exchange & Market Dynamics: Impact on Packaging Design</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                The dynamic growth of the MENA fragrance market and its cultural crossovers are actively reshaping global perfumery, significantly influencing packaging design and branding strategies worldwide.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Market Power & Design Implications:</h3>
+                    <div class="kpi-card">
+                        <p class="text-lg text-light-gray mb-2">MENA Market Growth (2018-2021)</p>
+                        <p class="font-display text-4xl font-extrabold text-primary-gold">$5.7B (2018) → $8.5B (2021)</p>
+                        <p class="text-light-gray mt-2">(Vogue Business, 2021)</p>
+                        <p class="text-light-gray text-sm mt-2">This significant growth fuels investment in sophisticated and culturally resonant packaging design to capture market share.</p>
+                    </div>
+                    <div class="kpi-card">
+                        <p class="text-lg text-light-gray mb-2">GCC Market Projection (2024-2031)</p>
+                        <p class="font-display text-4xl font-extrabold text-accent-gold-1">$2.71B (2024) → $3.64B (2031)</p>
+                        <p class="text-light-gray mt-2">(Metastat Insight, 2024)</p>
+                        <p class="text-light-gray text-sm mt-2">Projected growth indicates continued demand for high-end, visually striking, and culturally authentic packaging.</p>
+                    </div>
+                    <div class="kpi-card">
+                        <p class="text-lg text-light-gray mb-2">Global Fragrance Market (2023)</p>
+                        <p class="font-display text-4xl font-extrabold text-accent-gold-2">$54.6B</p>
+                        <p class="text-light-gray mt-2">Growing at 5.3% CAGR (Global Market Insights, 2024)</p>
+                        <p class="text-light-gray text-sm mt-2">Overall market expansion creates opportunities for diverse and innovative packaging expressions across the industry.</p>
+                    </div>
+                    <div class="kpi-card">
+                        <p class="text-lg text-light-gray mb-2">Growth Drivers</p>
+                        <p class="font-display text-4xl font-extrabold text-light-gray">Personalization & Authenticity</p>
+                        <p class="text-light-gray mt-2">Demand for personalized and culturally authentic fragrances drives unique packaging designs. (Mordor, Metastat)</p>
+                    </div>
+                </div>
+                <div class="chart-container section-card">
+                    <h3 class="font-bold text-xl mb-4 text-center text-primary-gold">GCC Fragrance Market Growth Forecast</h3>
+                    <canvas id="gccMarketChart"></canvas>
+                    <p class="text-light-gray text-sm text-center mt-4">This chart illustrates the projected growth of the GCC fragrance market, highlighting its robust expansion.</p>
+                </div>
+            </div>
+            <div class="section-card shadow-2xl p-6 md:p-8 mt-24">
+                <h3 class="font-bold text-xl mb-4 text-primary-gold">Cultural Crossovers & Design Evolution:</h3>
+                <ul class="elegant-list text-light-gray">
+                    <li>
+                        <strong class="text-lg text-white">Western Adoption & Packaging Integration:</strong> Global perfumeries (e.g., Yves Saint Laurent, Tom Ford, Chanel, Dior, Chopard) increasingly incorporate traditional Middle Eastern ingredients like oud. This often translates to packaging designs that blend Western minimalism with subtle Arabesque motifs or calligraphy to appeal to diverse markets. (AramcoWorld; Elevated Classics Magazine)
+                    </li>
+                    <li>
+                        <strong class="text-lg text-white">Modernizing Tradition in Design:</strong> Cities like Dubai are trendsetters, blending modernity with traditional heritage. This is reflected in packaging designs that offer "twists" on European signatures with modernized oriental archetypes. Brands like Kayali actively aim to blend local heritage with Western influence in their visual branding. (Istituto Marangoni)
+                    </li>
+                    <li>
+                        <strong class="text-lg text-white">Digital Influence on Packaging Appeal:</strong> Social media influencers (TikTokers, vloggers) and increased tourism have boosted global popularity. Packaging designs are now often optimized for visual appeal on digital platforms, with strong visual identities and "unboxing" potential. (Istituto Marangoni; Free Yourself, 2025)
+                    </li>
+                    <li>
+                        <strong class="text-lg text-white">Brand Collaborations & Scent Fusion:</strong> The Gucci fragrance experience in Burj Al Arab exemplifies Western brands engaging with Arab fragrance culture. This leads to packaging that visually represents "Cross-Cultural Scent Fusion," blending notes and design elements from different cultures (e.g., Middle Eastern oud with Japanese cherry blossoms). (Mordor Intelligence; Freeyourself.com, 2025)
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="target-audience" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Target Audience & Genre Conventions: Designing for Cultural Connection</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                Effective perfume packaging design must resonate with a target audience that values cultural heritage alongside modern aesthetics and personal identity, adhering to established genre conventions.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-2">Genre Conventions & Visual Patterns:</h3>
+                    <div class="bg-[#1A1A1A] rounded-lg p-6 border border-deep-burgundy">
+                        <h4 class="font-bold text-lg text-primary-gold mb-4">Language & Typography:</h4>
+                        <ul class="elegant-list text-light-gray text-sm">
+                            <li><strong class="text-white">Bilingual Packaging:</strong> Arabic and English, bridging tradition and global appeal.</li>
+                            <li><strong class="text-white">Poetic Tone:</strong> Evocative language adds luxury and mystery.</li>
+                            <li><strong class="text-white">Font Combinations:</strong> Traditional Arabic calligraphy paired with modern sans-serifs.</li>
+                        </ul>
+                        <h4 class="font-bold text-lg text-primary-gold mt-6 mb-4">Common Visual Elements:</h4>
+                        <ul class="elegant-list text-light-gray text-sm">
+                            <li><strong class="text-white">Color Palettes:</strong> Royal blue, gold, deep burgundy.</li>
+                            <li><strong class="text-white">Label Structure:</strong> Brand name • Notes • Cultural/ingredient story.</li>
+                            <li><strong class="text-white">Overall Tone:</strong> Poetic, luxurious, mysterious.</li>
+                        </ul>
+                        <img src="Images/IMG_0446.jpg" alt="A curated collection of Arabic and Western perfume bottles showcasing contemporary bottle design, luxury materials, and brand diversity." class="rounded-lg shadow-md w-full h-72 object-cover object-center">
+
+                        
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Audience Profile: Cultural Pride & Contemporary Appeal:</h3>
+                    <div class="bg-[#1A1A1A] rounded-lg p-6 border border-deep-burgundy">
+                        <h4 class="font-bold text-lg text-primary-gold mb-4">Core Demographics:</h4>
+                        <ul class="elegant-list text-light-gray text-sm">
+                            <li><strong class="text-white">Primary Audience:</strong> Consumers in the MENA region, particularly the GCC, valuing heritage.</li>
+                            <li><strong class="text-white">Global Reach:</strong> Western consumers interested in unique, high-quality, culturally rich fragrances.</li>
+                        </ul>
+                        <h4 class="font-bold text-lg text-primary-gold mt-6 mb-4">Psychographics & Values:</h4>
+                        <ul class="elegant-list text-light-gray text-sm">
+                            <li><strong class="text-white">Cultural Connection:</strong> Seek products reflecting Arab identity and tradition.</li>
+                            <li><strong class="text-white">Luxury & Exclusivity:</strong> Value high-end, often limited-edition items.</li>
+                            <li><strong class="text-white">Aesthetic Appreciation:</strong> Drawn to sophisticated, artistic packaging.</li>
+                            <li><strong class="text-white">Social Expression:</strong> Perfume as a statement of personal and cultural identity.</li>
+                        </ul>
+                        <div class="flex justify-center">
+    <img src="Images/infographic.png" alt="An infographic illustrating the target audience for Arabic perfumes, showing demographics like age and location, and psychographics such as values and interests." class="mt-8 rounded-lg shadow-md w-full max-w-lg">
+</div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="more-than-a-label" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">More Than a Label: Storytelling Through Ingredients & Design</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                Arabic perfume packaging elevates ingredient storytelling into a visual and emotional narrative, where design elements build trust and convey memory.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-1">Ingredient & Storytelling Structure:</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">Mini-Narratives:</strong> Ingredient storytelling often unfolds like a mini-narrative on packaging. Oud might evoke royalty, and musk suggests allure. Each scent starts with its origin, moves through its notes, and ends with the feelings it’s meant to inspire.
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Emotion-Shaped Genre:</strong> The genre is shaped by emotion. These bottles aren't just vessels for scent; their design and presentation carry memory itself, creating a powerful emotional connection.
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4 text-accent-gold-2">Key Design Elements for Trust & Narrative:</h3>
+                    <ul class="elegant-list text-light-gray">
+                        <li>
+                            <strong class="text-lg text-white">Bilingual Storytelling (Arabic + English):</strong> Textual elements provide cultural authenticity and global accessibility.
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Ingredients as Identity Markers:</strong> Visual cues (e.g., gold for oud = luxury, earthy tones for Bukhoor = tradition) reinforce cultural identity.
+                        </li>
+                        <li>
+                            <strong class="text-lg text-white">Authenticity Tags:</strong> Embossed seals, edition numbers, and quality marks on the packaging build consumer trust and signify prestige.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section-card">
+            <h2 class="font-display text-3xl text-4xl font-bold text-center mb-8 text-primary-gold">Gallery: The Artistry of Arabic Perfume Bottles</h2>
+            <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+                A visual journey through exquisite Arabic perfume bottle designs, showcasing their diverse aesthetics and cultural richness.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/KilianAngelsShare.jpg" alt="Kilian Angels' Share bottle resembling a glass of cognac with rich amber liquid and intricate crystal cut design" class="w-full h-48 object-cover">
+    <div class="p-6">
+        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">Angels’ Share</h3>
+        <p class="text-light-gray text-sm">A visual and olfactory masterpiece, Angels’ Share features a decanter-style glass bottle filled with rich amber hues. Inspired by aged cognac barrels, it merges French luxury with warmth, spice, and modern Arabic appeal. The bottle’s gilded lettering adds a finishing touch of timeless refinement, echoing the elegance of fine liqueurs and vintage design.</p>
+    </div>
+</div>
+                <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/supremacy.jpg" alt="Supremacy in Oud perfume by Afnan with a dark, architectural bottle design and prominent gold-toned elements." class="w-full h-48 object-cover">
+    <div class="p-6">
+        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">Supremacy in Oud</h3>
+        <p class="text-light-gray text-sm">
+            A luxurious design with a deep bronze body and golden detailing, Supremacy in Oud by Afnan evokes power and refinement through both scent and bottle. Its heavyweight gold cap and embossed crest highlight its regal aura, while the bold, metallic, embossed lettering reinforces its commanding presence—elegant, assertive, and unmistakably opulent.
+        </p>
+    </div>
+</div>
+
+                <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/AL SAUD King Oud Eau de Parfum 50ml.jpg" alt="Al Saud King Oud perfume bottle in a clear and gold design, featuring a prominent crown-shaped cap, on a dark background." class="w-full h-48 object-cover">
+    <div class="p-6">
+        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">King Oud</h3>
+        <p class="text-light-gray text-sm">
+            Encased in regal gold with a crown-shaped cap, Al Saud's King Oud captures royal elegance and the timeless allure of oud. Its visual boldness complements the deep, woody fragrance inside—a true symbol of prestige. The bottle’s gilded inscription in Arabic adds a final flourish, echoing tradition and refined craftsmanship.
+        </p>
+    </div>
+</div>
+
+               <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/download (7).jpg" alt="Three elegantly designed Amouage perfume bottles: Blossom Love (pink), Sunshine Woman (yellow), and Gold Woman (white and gold), displayed on a dark surface." class="w-full h-48 object-cover">
+    <div class="p-6">
+        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">Amouage Perfume Collection</h3>
+        <p class="text-light-gray text-sm">
+            A trio of elegance: Blossom Love radiates floral warmth, Sunshine Woman exudes joyful brightness, and Gold Woman captures timeless luxury. Each bottle in Amouage’s collection reflects the brand’s commitment to artistic perfumery and exquisite design rooted in Omani heritage. Their sculpted forms and scripted detailing evoke both modern sophistication and ancestral grandeur.
+        </p>
+    </div>
+</div>
+
+              <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/hayatiattar.jpg" alt="Hayati Attar Collection perfume bottle, a sleek dark red cylindrical bottle with a gold spherical cap and ornate golden embellishments." class="w-full h-48 object-cover">
+    <div class="p-6">
+        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">Hayati by Attar Collection</h3>
+        <p class="text-light-gray text-sm">
+            Drenched in deep crimson and adorned with gold filigree, Hayati by Attar Collection evokes opulence and romance. The elegant design reflects the richness of its scent—a sweet, creamy blend with hints of fruit and vanilla, capturing passion in every drop. Its Ornate label design completes the design, fusing visual beauty with cultural reverence.
+        </p>
+    </div>
+</div>
+
+
+
+                <div class="bg-gray-800 bg-opacity-40 rounded-lg shadow-xl overflow-hidden border border-accent-gold-1">
+    <img src="Images/taskeen.jpg" alt="Taskeen Caramel Cascade by Paris Corner perfume bottle, a sleek rectangular brown bottle with a golden cap and minimalist design." class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-primary-gold mb-2">Taskeen Caramel Cascade</h3>
+        <p class="text-light-gray text-sm">A rich brown bottle with golden detail, Taskeen Caramel Cascade exudes warmth and indulgence. Its design mirrors the scent: creamy caramel, smooth woods, and a whisper of spice wrapped in luxury. The bottle’s engraved script in gold adds a touch of artisanal elegance, reinforcing its velvety, gourmand appeal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reflection" class="section-card">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Artist Reflection: Merging Heritage and Modernity</h2>
+            <p class="text-light-gray mb-6">
+                In undertaking this project, the core challenge and ultimate reward lay in harmonizing the profound historical and cultural depth of Arabic perfumery with the demands of contemporary visual culture. The aim was not merely to create aesthetically pleasing designs, but to craft packaging that acts as a bridge—connecting centuries of tradition with the discerning eye of the modern consumer.
+            </p>
+            <p class="text-light-gray mb-6">
+                The visual language of Arabic perfume, rich in geometric patterns, intricate calligraphy, and luxurious materials like gold and amber, presented an expansive canvas. My reflection focused on how to distill these elements without diluting their essence, ensuring that each design choice—from typography to structural form—spoke authentically of Arab identity while resonating with global luxury aesthetics. This involved a delicate balance: retaining the opulence and symbolic weight of traditional motifs, while streamlining their application for a sleek, modern appeal.
+            </p>
+            <p class="text-light-gray">
+                Ultimately, this work reinforced my belief that design is a powerful cultural interpreter. By respectfully reinterpreting the visual heritage of Arabic perfumes, the packaging transcends its functional role, becoming a celebration of identity, memory, and artistry that educates and enthralls. It serves as a testament to how design can honor the past, engage the present, and shape the future of cultural expression.
+            </p>
+            <div class="quote-box">
+                <p>"True design is not about what it looks like and feels like. True design is about how it works, and how it connects."</p>
+                <p class="text-right text-sm mt-2">- Adapted from Steve Jobs</p>
+            </div>
+        </section>
+        
+        <section id="designer-tips" class="section-card">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">
+        Tips for Designers Working with Arabic Perfume Packaging
+    </h2>
+    <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+        For design students and early-career professionals, here are practical strategies to successfully work within the Arabic perfume packaging genre while respecting its cultural depth and visual traditions.
+    </p>
+    <ul class="elegant-list text-light-gray text-sm space-y-4">
+        <li><strong class="text-white">Balance Tradition with Innovation:</strong> Incorporate classic elements like Arabic calligraphy, geometric motifs, and rich color palettes while introducing modern forms and layouts for global appeal (Communicate Online, 2014).</li>
+        <li><strong class="text-white">Design for Cultural Authenticity:</strong> Ensure imagery, typography, and color choices align with cultural values and heritage, avoiding stereotypes or inauthentic representations (WIT Press, 2020).</li>
+        <li><strong class="text-white">Prioritize Material Quality:</strong> Use finishes and textures that reflect luxury—such as embossed metals, deep amber glass, or tactile paper stocks—to match the prestige of the fragrance (bmvfragrances.com).</li>
+        <li><strong class="text-white">Leverage Bilingual Typography:</strong> Present brand information in both Arabic and English to bridge local tradition with international markets (IOSR Journal).</li>
+        <li><strong class="text-white">Think Digitally:</strong> Design with “unboxing appeal” and strong photography potential so the product looks compelling on social media (Istituto Marangoni).</li>
+    </ul>
+</section>
+
+       <section id="credits-sources" class="section-card">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8 text-primary-gold">Credits & Sources</h2>
+    <p class="text-lg text-light-gray text-center max-w-3xl mx-auto mb-10">
+        A compilation of sources referenced in the research and development of this project.
+    </p>
+    <ul class="elegant-list text-light-gray space-y-3 text-sm">
+        <li>"Absolus Allegoria Rose Amira - Eau de Parfum." <em>Guerlain</em>, www.guerlain.com/us/en-us/p/absolus-allegoria-rose-amira---eau-de-parfum-P014806.html.</li>
+        <li>"Allure of Oud: Fragrance Opportunities Abound in the Middle East." <em>Jing Daily</em>, 15 July 2021, jingdaily.com/posts/fragrance-opportunities-middle-east-oud.</li>
+        <li>Amir Oud. "Discover the Rich Tradition and Allure of Oud Bakhoor." <em>The Scent Blog</em>, 26 Apr. 2024, amiroud.com/blog/discover-the-rich-tradition-and-allure-of-oud-bakhoor?srsltid=AfmBOooMS7OTwzDTdLCmBTiOJiVRmgQrrnn-UZBhn2nJkOj6WCHiWwcB. Accessed 8 Aug. 2025.</li>
+        <li>AramcoWorld. "The Fragrant World of Oud." <em>AramcoWorld</em>, Jan. 2016, www.aramcoworld.com/Articles/January-2016/The-Fragrant-World-of-Oud.</li>
+        <li>bmvfragrances.com. "From Desert Blooms to Bottled Essences: The Art of Perfumery in the Middle East." <em>BMV Fragrances</em>, bmvfragrances.com/blogs/blog/from-desert-blooms-to-bottled-essences-the-art-of-perfumery-in-the-middle-east.</li>
+        <li>Communicate Online. "The Art in Contemporary Arabic Branding." <em>Communicate Online</em>, 2 Feb. 2014, communicateonline.me/news/the-art-in-contemporary-arabic-branding/.</li>
+        <li>Dribbble. "Browse Luxury Arabic Perfume Logo Designs for Inspiration." <em>Dribbble</em>, dribbble.com/search/luxury-arabic-perfume-logo.</li>
+        <li>Dukhni.us. "How Do Arabic Perfumes Reflect Cultural Heritage." <em>Dukhni.us</em>, dukhni.us/blogs/all-about-attars/how-do-arabic-perfumes-reflect-cultural-heritage.</li>
+        <li>El-Sayed, T., and N. Ibrahim. "The Role of Ancient Egyptian Perfume Bottles in Modern Perfume Packaging Design." <em>International Design Journal</em>, vol. 9, no. 4, 2019, pp. 487-96.</li>
+        <li>Elevated Classics Magazine. "Exploring the History, Luxury, and Environmental Impact of Oud in Perfumery." <em>Elevated Classics Magazine</em>, elevatedclassics.com/exploring-the-history-luxury-and-environmental-impact-of-oud-in-perfumery/.</li>
+        <li>Essencional.com. "The History of Perfume: From Ancient Egypt to the Modern Day." <em>Essencional</em>, essencional.com/en/article/the-history-of-perfume/.</li>
+        <li>---. "The Middle Eastern Approach to Perfumery – Chapter 1." <em>Essencional</em>, www.essencional.com/en/posts/the-middle-eastern-approach-to-perfumery-chapter-1-the-cradle-of-perfume-culture/.</li>
+        <li>---. "The Middle Eastern Approach to Perfumery – Chapter 2: Customs, Traditions, and Global Influence." <em>Essencional</em>, www.essencional.com/en/posts/the-middle-eastern-approach-to-perfumery-chapter-2-customs-traditions-and-global-influence/.</li>
+        <li>Fashion-Era.com. "Perfume in the Middle East: How Arabian Scents Are Shaping Global Luxury Fragrances." <em>Fashion-Era.com</em>, fashion-era.com/perfumes/perfume-in-middle-east.</li>
+        <li>Freeyourself.com. "Cross-Cultural Scent Preference Studies 2025." <em>Freeyourself.com</em>, freeyourself.com/cross-cultural-scent-preference-studies-2025/.</li>
+        <li>Global Market Insights. "Fragrance Market Size, Share, Industry Analysis Report." <em>Global Market Insights</em>, gminsights.com/industry-analysis/fragrance-market.</li>
+        <li>Gozonepack.com. "What Makes Perfumes So Important in Middle Eastern Traditions?" <em>Gozonepack.com</em>, gozonepack.com/the-importance-of-perfumes-in-middle-eastern-traditions-and-ceremonies/.</li>
+        <li>Harrods. "Guerlain Absolus Allegoria Rose Amira Eau de Parfum 125 ml." <em>Harrods</em>, www.harrods.com/en-us/p/guerlain-absolus-allegoria-rose-amira-eau-de-parfum-125ml-000000000007646221. Accessed 8 Aug. 2025.</li>
+        <li>Instagram. "Instagram Post." <em>Instagram</em>, www.instagram.com/p/DBBM_rbIFBE/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==. Accessed 8 Aug. 2025.</li>
+        <li>IOSR Journals. "The Concept of Harmonization between Arabic and Latin Typography Combination in the Advertising Design." <em>IOSR Journal of Research & Method in Education (IOSR-JRME)</em>, vol. 10, no. 1, ser. I, www.iosrjournals.org/iosr-jrme/papers/Vol-10%20Issue-1/Series-1/B1001010520.pdf.</li>
+        <li>Islamic Arts Society. "Calligraphy." <em>Islamic Arts Society</em>, islamicartssociety.org/calligraphy/. Accessed 8 Aug. 2025.</li>
+        <li>Istituto Marangoni. "How Middle Eastern Fragrances are Conquering the World." <em>Istituto Marangoni</em>, www.istitutomarangoni.com/en/magazine/how-middle-eastern-fragrances-are-conquering-the-world/.</li>
+        <li>---. "The Middle East: A Rising Star in the Global Fragrance Market." <em>Istituto Marangoni</em>, www.istitutomarangoni.com/en/blogs/the-middle-east-a-rising-star-in-the-global-fragrance-market.</li>
+        <li>---. "Why Oud is the Fragrance of 2025—China in Focus." <em>Istituto Marangoni</em>, www.istitutomarangoni.com/en/magazine/why-oud-is-the-fragrance-of-2025-china-in-focus/.</li>
+        <li>King, A. "Scent From the Garden of Paradise: Perfume and its Place in Islamic Culture." (Please provide publisher and date for full MLA format if available).</li>
+        <li>Kvepalu Atradimai By Nk (Pinterest user). “Kilian Angels Share.” <em>Pinterest</em>, pin.it/29RBqVbSW. Accessed 8 Aug. 2025.</li>
+        <li>LACMA (Los Angeles County Museum of Art). "Islamic Art Collection." <em>LACMA</em>, collections.lacma.org/node/206530.</li>
+        <li>llisett (Pinterest user). “Gold And Red Fragrance Design.” <em>Pinterest</em>, pin.it/4DwSZEfCR. Accessed 8 Aug. 2025.</li>
+        <li>McGill University, Office for Science and Society. "A Brief History of Perfume." <em>McGill University</em>, www.mcgill.ca/oss/article/did-you-know/brief-history-perfume.</li>
+        <li>---. "The Story of Perfume." <em>McGill University</em>, www.mcgill.ca/oss/article/general-science-you-asked/story-perfume.</li>
+        <li>MDPI (Multidisciplinary Digital Publishing Institute). "Towards a Sustainable Cultural Identity for Arabic Calligraphy in Furniture Design Through Artificial Intelligence Applications." <em>Sustainability</em>, vol. 17, no. 9, 2025, p. 4047. <em>MDPI</em>, www.mdpi.com/2071-1050/17/9/4047.</li>
+        <li>Metastat Insight. "GCC Fragrance Market: Size, Share & Forecast (2024-2031)." (Please provide URL if available).</li>
+        <li>Mordor Intelligence. "Middle East & Africa Flavors & Fragrances - Market Share Analysis, Industry Trends & Statistics, Growth Forecasts (2025 - 2030)." <em>GII Research</em>, www.giiresearch.com/report/moi1683209-middle-east-africa-flavors-fragrances-market-share.html.</li>
+        <li>noon (Pinterest-savvy brand). “Afnan Supremacy in Oud unisex Eau de Perfume… Intensely sensual and magnetic…” <em>Pinterest</em>, pin.it/2avAI7Un0. Accessed 8 Aug. 2025.</li>
+        <li>OPF.sa. "The History of Perfumes in the Arab World and Its Importance." <em>OPF.sa</em>, opf.sa/en/the-history-of-perfumes-in-the-arab-world-and-its-importance/.</li>
+        <li>Parfum.ae. "The Influence of Arabian Perfumes on Global Fragrance Trends." <em>Parfum.ae</em>, parfum.ae/blogs/news/influence-arabian-perfumes-global-fragrance-trends.</li>
+        <li>ResearchGate. "Medieval Islamicate Aromatherapy: Medical Perspectives on Aromatics and Perfumes." 2022. <em>ResearchGate</em>, www.researchgate.net/publication/358947162_Medieval_islamicate_aromatherapy_medical_perspectives_on_aromatics_and_perfumes.</li>
+        <li>---. "Scents of Space: Early Islamic Pilgrimage, Perfume, and Paradise." <em>ResearchGate</em>, www.researchgate.net/publication/351659223_Scents_of_Space_Early_Islamic_Pilgrimage_Perfume_and_Paradise.</li>
+        <li>---. "Trends in the Use of Perfumes and Incense in the Near East after the Muslim Conquests." 2014. <em>ResearchGate</em>, www.researchgate.net/publication/259432608_Trends_in_the_Use_of_Perfumes_and_Incense_in-the-Near-East-after-the-Muslim-Conquests.</li>
+        <li>Shanti, Arwa. "The History and Chemistry of Arab Perfumes." <em>Scribd</em>, www.scribd.com/document/854963469/The-History-and-Chemistry-of-Arab-Perfumes.</li>
+        <li>Sumaiya Khan (Pinterest user). “Autumn Themed Perfume.” <em>Pinterest</em>, pin.it/4hXxK27fs. Accessed 8 Aug. 2025.</li>
+        <li>Thalal, L. "The Cultural Significance of Perfume in Islamic Society." (Please provide full publication details for MLA format if available).</li>
+        <li>The Niche Scent Whisperer (Pinterest user). “Caramel Cascade Description (‘If you’re into sweet, indulgent scents…’).” <em>Pinterest</em>, pin.it/7g3s4CJtM. Accessed 8 Aug. 2025.</li>
+        <li>WIT Press. "Sustaining Cultural Identity Through Arabic Calligraphy: A Critical Reading of Nasser Al-Salem's Artworks." <em>Transactions on the Built Environment</em>, vol. 20, 2020. <em>WIT Press</em>, www.witpress.com/Secure/elibrary/papers/IHA20/IHA20018FU1.pdf.</li>
+        <li>Wysinfo.com. "Islamic Art History: Geometric Patterns." <em>Wysinfo</em>, wysinfo.com/islamic-art-history-geometric-patterns.html.</li>
+        <li>---. "Perfume Bottles: Byzantine, Islamic, Venetian Middle Ages." <em>Wysinfo</em>, wysinfo.com/perfume-bottles-byzantine-islamic-venetian-middle-ages/.</li>
+    </ul>
+</section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const FONT_COLOR = '#F0E68C'; // Khaki/Light Gold
+            const GRID_COLOR = 'rgba(255, 215, 0, 0.2)'; // Light Gold with transparency
+
+            // Tooltip styling
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                // Find the data point's label (year)
+                                const label = context[0].label;
+                                return label;
+                            },
+                            label: function(context) {
+                                // Find the data point's value (USD)
+                                const value = context.parsed.y;
+                                return '$' + value + 'B';
+                            }
+                        },
+                        titleFont: {
+                            size: 16,
+                            family: "'Playfair Display', serif"
+                        },
+                        bodyFont: {
+                            size: 14,
+                            family: "'Lora', serif"
+                        },
+                        padding: 12,
+                        boxPadding: 6,
+                        displayColors: false,
+                        backgroundColor: '#2C2C2C', // Dark Charcoal
+                        borderColor: '#FFD700', // Gold
+                        borderWidth: 1,
+                        cornerRadius: 8
+                    }
+                }
+            };
+
+            var ctx = document.getElementById('gccMarketChart').getContext('2d');
+            var gccMarketChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['2024', '2031 (Projected)'],
+                    datasets: [{
+                        label: 'GCC Fragrance Market Value (Billion USD)',
+                        data: [2.71, 3.64],
+                        backgroundColor: ['#DAA520', '#FFD700'], /* Goldenrod, Gold */
+                        borderColor: '#2C2C2C', /* Dark Charcoal border */
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: GRID_COLOR },
+                            ticks: {
+                                color: FONT_COLOR,
+                                callback: function(value) {
+                                    return '$' + value + 'B';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: FONT_COLOR }
+                        }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
